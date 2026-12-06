@@ -25,14 +25,16 @@ We constructed the first independent, zero-`sorry` Lean 4.31.0 (`mathlib v4.31.0
 
 Total machine-checked declarations audited: **23** (`0` `sorry`, `autoImplicit = false`, `relaxedAutoImplicit = false`, `-DwarningAsError=true`).
 
-## Specification Nuances Found & Formalization Refinements
+## Open Problems Encountered During Verification & Our Solutions
 
-During mechanization, two classic subtleties in GLP12's embedded compression and rejection boundaries were surfaced and formally locked down:
+During Lean 4 mechanization of GLP12, two boundary-level verification problems in rejection sampling and signature compression surfaced and were solved:
 
-1. **Inclusive vs. strict `k - ω` rejection boundary (`UniformBoxRejection.lean`)**: Informal descriptions occasionally mix `< k - ω` and `≤ k - ω` when bounding `ℓ_∞` norms of `z_i`.
-   - **Our refinement**: We prove that inclusive `|z| ≤ k - ω` with `|s c| ≤ ω` already guarantees `-k ≤ z - s c ≤ k` (`box_rejection_preimage_in_mask_range`) with exact cardinality `2(k - ω) + 1` (`acceptance_box_cardinality`), whereas relaxing the bound by even `+1` (`z = k - ω + 1 = 32753` at Set-I parameters) eliminates the preimage for `s c = -16` (`32769 > 32768`), immediately leaking secret sign information (`loose_rejection_boundary_leaks_secret`).
-2. **Odd-window `2α + 1` centered remainder symmetry (`GLPCompressionCarry.lean`)**: Unlike power-of-two `dropBits` (which creates half-open `[-2^(d-1), 2^(d-1))` tie-breaking asymmetry), GLP12 decomposes modulo an odd window `2α + 1`.
-   - **Our refinement**: We prove that `glpLow x α := (x + α) % (2α + 1) - α` achieves exact closed-interval symmetry `[-α, α]` (`glp_low_centered_bounds`), yielding symmetric zero-carry stability (`glp_no_carry_when_low_margin`) and strictly ternary `{-1, 0, 1}` carry hints whenever `|z_2| ≤ α` (`glp_hint_exact_recovery`).
+1. **Off-by-One `< k - ω` vs. `≤ k - ω` Rejection Boundary & Secret Leakage ([`UniformBoxRejection.lean`](VerifiedGLP12/UniformBoxRejection.lean))**:
+   - **Open Problem During Verification**: Secondary descriptions of lattice box rejection frequently mix `< k - ω` and `≤ k - ω`, whereas loosening the acceptance threshold by even `+1` (`z = k - ω + 1 = 32753` under GLP12 Set-I parameters `k = 32768, ω = 16`) destroys the mask preimage for `s c = -16` (`32769 > 32768`) and leaks secret sign information (`loose_rejection_boundary_leaks_secret`).
+   - **Our Solution**: We prove that the exact inclusive boundary `|z| ≤ k - ω` with `|s c| ≤ ω` guarantees `-k ≤ z - s c ≤ k` (`box_rejection_preimage_in_mask_range`) with secret-independent acceptance cardinality `2(k - ω) + 1` (`acceptance_box_cardinality`), establishing zero-leakage uniformity at the tightest safe boundary.
+2. **Odd-Window `2α + 1` Remainder Symmetry vs. Power-of-Two Tie-Breaking ([`GLPCompressionCarry.lean`](VerifiedGLP12/GLPCompressionCarry.lean))**:
+   - **Open Problem During Verification**: Standard Euclidean modulo produces non-negative remainders `[0, 2α + 1)` rather than the centered representative needed by GLP12's `z_2`-omission hint algorithm.
+   - **Our Solution**: We define `glpLow x α := (x + α) % (2α + 1) - α` and prove exact closed-interval symmetry `[-α, α]` (`glp_low_centered_bounds`), zero-carry stability inside the low-bit margin (`glp_no_carry_when_low_margin`), and exact `z_1` recovery via ternary carry hints in `{-1, 0, 1}` (`glp_hint_exact_recovery`).
 
 ## Scope
 
