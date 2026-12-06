@@ -1,0 +1,25 @@
+import VerifiedGLP12
+
+#print axioms VerifiedGLP12.glp_verification_identity
+#print axioms VerifiedGLP12.glp_scalar_multiset_sum
+#print axioms VerifiedGLP12.glp_scalar_sum
+#print axioms VerifiedGLP12.glp_module_verification_identity
+#print axioms VerifiedGLP12.glp_set1_params_valid
+#print axioms VerifiedGLP12.int_abs_add_le
+#print axioms VerifiedGLP12.int_abs_sum_le_sum_abs
+#print axioms VerifiedGLP12.ternary_product_abs_le_one
+#print axioms VerifiedGLP12.int_sum_one_eq_card
+#print axioms VerifiedGLP12.ternary_sparse_inner_bound
+#print axioms VerifiedGLP12.box_rejection_preimage_in_mask_range
+#print axioms VerifiedGLP12.acceptance_box_cardinality
+#print axioms VerifiedGLP12.loose_rejection_boundary_leaks_secret
+#print axioms VerifiedGLP12.glp_window_pos
+#print axioms VerifiedGLP12.glp_decomp_exact
+#print axioms VerifiedGLP12.glp_low_centered_bounds
+#print axioms VerifiedGLP12.glp_no_carry_when_low_margin
+#print axioms VerifiedGLP12.glp_hint_exact_recovery
+#print axioms VerifiedGLP12.glp_int_abs_sub_le
+#print axioms VerifiedGLP12.glp_forking_sis_relation
+#print axioms VerifiedGLP12.glp_forking_compressed_approx_sis
+#print axioms VerifiedGLP12.glp_forking_nontriviality
+#print axioms VerifiedGLP12.glp_extracted_sis_linf_bounds
